@@ -7,7 +7,10 @@ from sregym.conductor.oracles.base import Oracle
 from sregym.conductor.oracles.failure import FailureClass
 from sregym.conductor.oracles.http_probe import find_probe_pod, wget_from_pod
 
-_HOTELS_URL = "http://frontend:5000/hotels?inDate=2015-04-09&outDate=2015-04-10&lat=37.7749&lon=-122.4194"
+# The wrk2 workload books 2015-04-09..2015-04-28, and the upstream reservation
+# service hides a hotel from /hotels once any booking on the queried night is
+# cached (see HotelReservationRecoveryCheck). Search a stay no booking uses.
+_HOTELS_URL = "http://frontend:5000/hotels?inDate=2030-01-15&outDate=2030-01-16&lat=37.7749&lon=-122.4194"
 
 
 class FeatureFlagHttpProbeMitigationOracle(Oracle):

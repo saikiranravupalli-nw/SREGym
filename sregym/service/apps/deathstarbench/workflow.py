@@ -24,8 +24,11 @@ def check(application):
 
     if application == "hotel-reservation":
         base = "http://frontend:5000"
+        # Search a stay that neither the wrk2 workload (April 2015) nor the
+        # booking below uses: one cached booking on the queried night hides a
+        # hotel from /hotels (see HotelReservationRecoveryCheck).
         response, _ = request(
-            base, "/hotels", {"inDate": "2015-04-09", "outDate": "2015-04-10", "lat": "37.7867", "lon": "-122.4112"}
+            base, "/hotels", {"inDate": "2030-01-15", "outDate": "2030-01-16", "lat": "37.7867", "lon": "-122.4112"}
         )
         assert json.loads(response)["features"], "hotel search returned no inventory"
         response, _ = request(
